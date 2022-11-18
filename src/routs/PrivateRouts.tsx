@@ -5,7 +5,7 @@ import { Main } from '../pages/Main/Main'
 export const PrivateRouts = () => {
   return (
     <Routes>
-      <Route path='/' element={<Main />} />
+      <Route index path='/' element={<Main />} />
     </Routes>
   )
 }

@@ -19,7 +19,7 @@ export const Form = ({ title, onClick }: FormProps) => {
   const onPasswordHandler = (e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)
 
   return (
-    <AntForm className={cx('form')}>
+    <AntForm className={cx('form')} labelCol={{ span: 8 }} wrapperCol={{ span: 16 }}>
       <AntForm.Item
         label='Email'
         name='username'

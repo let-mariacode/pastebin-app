@@ -12,7 +12,7 @@ export const SignUpPage = () => {
       <h1>Register</h1>
       <SignUp />
       <p>
-        Already have an account? <Link to='/login'>Sign in</Link>
+        Already have an account? <Link to='/'>Sign in</Link>
       </p>
     </div>
   )
