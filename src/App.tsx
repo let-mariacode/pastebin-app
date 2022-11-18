@@ -1,9 +1,12 @@
 import React from 'react'
-import 'antd/dist/antd.css'
 import './App.css'
+import { getAuth } from 'firebase/auth'
+import { PrivateRouts } from './routs/PrivateRouts'
+import { PublicRouts } from './routs/PublicRouts'
 
 function App() {
-  return <></>
+  const { currentUser } = getAuth()
+  return <>{currentUser ? <PrivateRouts /> : <PublicRouts />}</>
 }
 
 export default App
