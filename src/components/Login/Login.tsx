@@ -1,8 +1,9 @@
 import React from 'react'
-import { Form } from './Form/Form'
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth'
-import { toast } from 'react-toastify'
+import { Form } from '../Form/Form'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { getAuth, signInWithEmailAndPassword } from 'firebase/auth'
+import { MAIN } from 'constants/routs'
 
 export const Login = () => {
   const navigate = useNavigate()
@@ -11,7 +12,7 @@ export const Login = () => {
     const auth = getAuth()
     signInWithEmailAndPassword(auth, email, password)
       .then(() => {
-        navigate('/')
+        navigate(MAIN)
         toast.success('Login successful')
       })
       .catch(({ message }) => {

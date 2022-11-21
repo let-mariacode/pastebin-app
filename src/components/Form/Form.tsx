@@ -1,14 +1,10 @@
 import React, { ChangeEvent, useState } from 'react'
 import classNames from 'classnames/bind'
 import { Button, Form as AntForm, Input } from 'antd'
+import { FormProps } from './type'
 import styles from './Form.module.scss'
 
 const cx = classNames.bind(styles)
-
-interface FormProps {
-  title: string
-  onClick: (email: string, password: string) => void
-}
 
 export const Form = ({ title, onClick }: FormProps) => {
   const [email, setEmail] = useState('')
@@ -50,16 +46,15 @@ export const Form = ({ title, onClick }: FormProps) => {
           className={cx('form__input')}
         />
       </AntForm.Item>
-      <AntForm.Item>
-        <Button
-          onClick={() => onClick(email, password)}
-          type='primary'
-          htmlType='submit'
-          size='large'
-        >
-          {title}
-        </Button>
-      </AntForm.Item>
+      <Button
+        onClick={() => onClick(email, password)}
+        type='primary'
+        htmlType='submit'
+        size='large'
+        className={cx('form__btn')}
+      >
+        {title}
+      </Button>
     </AntForm>
   )
 }

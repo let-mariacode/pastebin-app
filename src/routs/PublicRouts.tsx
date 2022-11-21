@@ -1,13 +1,13 @@
 import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import { LoginPage } from '../pages/Login/LoginPage'
-import { SignUpPage } from '../pages/SignUp/SignUpPage'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { LoginPage } from 'pages/Login/LoginPage'
+import { SignUpPage } from 'pages/SignUp/SignUpPage'
+import { MAIN, REGISTRATION } from 'constants/routs'
 
-export const PublicRouts = () => {
-  return (
-    <Routes>
-      <Route path='/' element={<LoginPage />} />
-      <Route path='/register' element={<SignUpPage />} />
-    </Routes>
-  )
-}
+export const PublicRouts = () => (
+  <Routes>
+    <Route path={MAIN} element={<LoginPage />} />
+    <Route path={REGISTRATION} element={<SignUpPage />} />
+    <Route index path='*' element={<Navigate to='/' replace />} />
+  </Routes>
+)

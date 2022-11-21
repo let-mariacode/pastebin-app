@@ -5,3 +5,8 @@
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
   monospace;
 }
+
+.ant-form-item {
+  margin: 0 !important;
+}
+

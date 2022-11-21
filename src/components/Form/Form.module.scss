@@ -2,7 +2,16 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
   &__input {
-    max-width: 400px;
+    width: fit-content;
+  }
+
+  &__item {
+    padding-top: 20px !important;
+  }
+
+  &__btn {
+    margin: 20px auto;
   }
 }
