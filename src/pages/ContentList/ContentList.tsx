@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
-import { Button, List } from 'antd'
+import { Button, Space, Table } from 'antd'
 import { onValue, ref } from 'firebase/database'
 import { getAuth } from 'firebase/auth'
 import { onRemoveHandler, onUrlCopyHandler } from 'utils/handlers'
@@ -8,6 +8,8 @@ import { db } from '../../firebase'
 import { TextDataFromStorage } from './type'
 import { DeleteOutlined } from '@ant-design/icons'
 import styles from './ContentList.module.scss'
+
+const { Column } = Table
 
 const cx = classNames.bind(styles)
 
@@ -25,27 +27,40 @@ export const ContentList = () => {
   }, [])
 
   return (
-    <div id='scrollableDiv' className={cx('wrapper')}>
+    <div className={cx('wrapper')}>
       {!!textDataList.length && (
-        <List
-          itemLayout='horizontal'
-          dataSource={textDataList}
-          renderItem={({ id, created, url }) => (
-            <List.Item
-              actions={[
-                <Button onClick={() => onUrlCopyHandler(url)} key='list-copy'>
-                  Copy URL
-                </Button>,
-                <Button onClick={() => onRemoveHandler(url)} key='list-remove' danger>
+        <Table dataSource={textDataList} rowKey={({ id }) => id}>
+          <Column
+            title='Key'
+            dataIndex='key'
+            render={(_: unknown, { id }: TextDataFromStorage) => (
+              <Space key={id} size='middle'>
+                <span>{id}</span>
+              </Space>
+            )}
+          />
+          <Column
+            title='Created'
+            dataIndex='created'
+            render={(_: unknown, { id, created }: TextDataFromStorage) => (
+              <Space key={id} size='middle'>
+                <span>{created}</span>
+              </Space>
+            )}
+          />
+          <Column
+            title='Action'
+            dataIndex='action'
+            render={(_: unknown, { id, url }: TextDataFromStorage) => (
+              <Space key={id} size='middle'>
+                <Button onClick={() => onUrlCopyHandler(url)}>Copy URL</Button>
+                <Button onClick={() => onRemoveHandler(url)} danger>
                   <DeleteOutlined />
-                </Button>,
-              ]}
-            >
-              <div>{id}</div>
-              <div>{created}</div>
-            </List.Item>
-          )}
-        />
+                </Button>
+              </Space>
+            )}
+          />
+        </Table>
       )}
     </div>
   )
