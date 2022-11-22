@@ -3,7 +3,7 @@ import { Form } from '../Form/Form'
 import { useNavigate } from 'react-router-dom'
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth'
 import { toast } from 'react-toastify'
-import { MAIN } from '../../constants/routs'
+import { MAIN } from 'constants/routs'
 
 export const SignUp = () => {
   const navigate = useNavigate()

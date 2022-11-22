@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import classNames from 'classnames/bind'
+import { Loader } from 'components/Loader/Loader'
+import { Button } from 'antd'
 import { getAuth, onAuthStateChanged, signOut, User } from 'firebase/auth'
 import { PrivateRouts } from './routs/PrivateRouts'
 import { PublicRouts } from './routs/PublicRouts'
 import { toast, ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
-import { Loader } from './components/Loader/Loader'
-import { Button } from 'antd'
 import { LogoutOutlined } from '@ant-design/icons'
+import 'react-toastify/dist/ReactToastify.css'
 import styles from 'App.module.scss'
 
 const cx = classNames.bind(styles)

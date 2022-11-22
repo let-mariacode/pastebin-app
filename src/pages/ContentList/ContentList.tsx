@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
 import { Button, Space, Table } from 'antd'
+import { useNavigate } from 'react-router-dom'
 import { onValue, ref } from 'firebase/database'
 import { getAuth } from 'firebase/auth'
 import { onRemoveHandler, onUrlCopyHandler } from 'utils/handlers'
@@ -8,7 +9,6 @@ import { db } from '../../firebase'
 import { TextDataFromStorage } from './type'
 import { DeleteOutlined } from '@ant-design/icons'
 import styles from './ContentList.module.scss'
-import { useNavigate } from 'react-router-dom'
 
 const { Column } = Table
 
