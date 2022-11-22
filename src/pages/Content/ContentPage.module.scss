@@ -1,6 +1,10 @@
 .wrapper {
   margin-top: 100px;
   margin-left: 50px;
+
+  &__btn {
+    margin: 10px 0;
+  }
 }
 
 .back__arrow {

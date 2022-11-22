@@ -8,12 +8,14 @@ import { db } from '../../firebase'
 import { TextDataFromStorage } from './type'
 import { DeleteOutlined } from '@ant-design/icons'
 import styles from './ContentList.module.scss'
+import { useNavigate } from 'react-router-dom'
 
 const { Column } = Table
 
 const cx = classNames.bind(styles)
 
 export const ContentList = () => {
+  const navigate = useNavigate()
   const { currentUser } = getAuth()
   const [textDataList, setTextDataList] = useState<TextDataFromStorage[]>([])
 
@@ -54,6 +56,7 @@ export const ContentList = () => {
             render={(_: unknown, { id, url }: TextDataFromStorage) => (
               <Space key={id} size='middle'>
                 <Button onClick={() => onUrlCopyHandler(url)}>Copy URL</Button>
+                <Button onClick={() => navigate(`content/${url}`)}>Edit</Button>
                 <Button onClick={() => onRemoveHandler(url)} danger>
                   <DeleteOutlined />
                 </Button>

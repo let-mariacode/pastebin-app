@@ -8,27 +8,32 @@ import { db } from '../../firebase'
 import { DEFAULT_LANGUAGE_TYPE } from 'constants/editor-cofig'
 import { ContentPageProps, TextData } from './type'
 import { NotFound } from '../NotFound/NotFound'
-import { Button } from 'antd'
+import { Button, Form } from 'antd'
 import { ArrowLeftOutlined } from '@ant-design/icons'
 import { MAIN } from 'constants/routs'
 import styles from './ContentPage.module.scss'
+import { getAuth } from 'firebase/auth'
+import { onSaveHandler } from 'utils/handlers'
 
 const cx = classNames.bind(styles)
 
 export const ContentPage = ({ path }: ContentPageProps) => {
   const navigate = useNavigate()
+  const { currentUser } = getAuth()
   const { type, userId, id } = useParams()
+  const isCreator = currentUser?.uid === userId
   const pathFromParams = `${type}/${userId}/${id}`
   const [textData, setTextData] = useState<TextData>({
     text: '',
     selectedTypeLanguage: DEFAULT_LANGUAGE_TYPE,
   })
 
-  const onEditorHandler = (code: string) =>
+  const onEditorHandler = (code: string) => {
     setTextData((prevState) => ({
       ...prevState,
       text: code,
     }))
+  }
 
   const backBtnHandler = () => navigate(MAIN)
 
@@ -47,19 +52,37 @@ export const ContentPage = ({ path }: ContentPageProps) => {
       </Button>
       <h2>{textData?.selectedTypeLanguage} content:</h2>
       {textData ? (
-        <Editor
-          value={textData?.text}
-          readOnly
-          disabled
-          onValueChange={(code) => onEditorHandler(code)}
-          highlight={(code) =>
-            highlight(
-              code,
-              languages[textData?.selectedTypeLanguage],
-              textData?.selectedTypeLanguage,
-            )
-          }
-        />
+        <Form>
+          <Form.Item>
+            <Editor
+              autoFocus={isCreator}
+              value={textData?.text}
+              readOnly={!isCreator}
+              disabled={!isCreator}
+              onValueChange={(code) => onEditorHandler(code)}
+              highlight={(code) =>
+                highlight(
+                  code,
+                  languages[textData?.selectedTypeLanguage],
+                  textData?.selectedTypeLanguage,
+                )
+              }
+            />
+          </Form.Item>
+          <Form.Item>
+            {isCreator && (
+              <Button
+                className={cx('wrapper__btn')}
+                onClick={() => onSaveHandler(path || pathFromParams, textData?.text)}
+                type='primary'
+                htmlType='submit'
+                size='large'
+              >
+                Save
+              </Button>
+            )}
+          </Form.Item>
+        </Form>
       ) : (
         <NotFound />
       )}
