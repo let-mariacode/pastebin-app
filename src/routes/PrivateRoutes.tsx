@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Main } from 'pages/Main/Main'
 import { ContentPage } from 'pages/Content/ContentPage'
-import { DEFAULT_LANGUAGE_TYPE } from 'constants/editor-cofig'
-import { CONTENT, MAIN } from 'constants/routs'
+import { DEFAULT_LANGUAGE_TYPE } from 'constants/editorCofig'
+import { CONTENT, MAIN } from 'constants/routes'
 import { NotFound } from 'pages/NotFound/NotFound'
 
-export const PrivateRouts = () => {
+export const PrivateRoutes = () => {
   const [currentPath, setCurrentPath] = useState('')
   const [selectedTypeLanguage, setSelectedTypeLanguage] = useState(DEFAULT_LANGUAGE_TYPE)
 
@@ -17,9 +17,9 @@ export const PrivateRouts = () => {
         path={MAIN}
         element={
           <Main
-            setCurrentPath={setCurrentPath}
+            onCurrentPathChange={setCurrentPath}
             selectedTypeLanguage={selectedTypeLanguage}
-            setSelectedTypeLanguage={setSelectedTypeLanguage}
+            onSelectedTypeLanguageChange={setSelectedTypeLanguage}
           />
         }
       />

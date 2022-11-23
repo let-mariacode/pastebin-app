@@ -1,5 +1,5 @@
 export interface NewContentProps {
-  setCurrentPath: (value: string) => void
-  setsSelectedTypeLanguage: (value: string) => void
+  onCurrentPathChange: (value: string) => void
+  onSelectedTypeLanguageChange: (value: string) => void
   selectedTypeLanguage: string
 }

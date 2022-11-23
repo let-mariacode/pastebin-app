@@ -2,7 +2,7 @@ import React from 'react'
 import classNames from 'classnames/bind'
 import { Login } from 'components/Login/Login'
 import { Link } from 'react-router-dom'
-import { REGISTRATION } from 'constants/routs'
+import { REGISTRATION } from 'constants/routes'
 import styles from './LoginPage.module.scss'
 
 const cx = classNames.bind(styles)

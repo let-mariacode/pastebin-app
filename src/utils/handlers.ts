@@ -1,5 +1,6 @@
 import { ref, remove, update } from 'firebase/database'
 import { toast } from 'react-toastify'
+import { catchCallback } from './callback'
 import { db } from '../firebase'
 
 export const onRemoveHandler = (path: string) => {
@@ -8,17 +9,17 @@ export const onRemoveHandler = (path: string) => {
     .then(() => {
       toast.success('Removed!')
     })
-    .catch(({ message }) => toast.error(message))
+    .catch(catchCallback)
 }
 
 export const onUrlCopyHandler = (path: string) => {
-  const localPath = `${process.env.REACT_APP_LOCAL_URL}/content/${path}`
+  const localPath = `${window.location}content/${path}`
   navigator.clipboard
     .writeText(localPath)
     .then(() => {
       toast.success('Copied!')
     })
-    .catch(({ message }) => toast.error(message))
+    .catch(catchCallback)
 }
 
 export const onTextCopyHandler = (text: string) => {
@@ -27,7 +28,7 @@ export const onTextCopyHandler = (text: string) => {
     .then(() => {
       toast.success('Copied!')
     })
-    .catch(({ message }) => toast.error(message))
+    .catch(catchCallback)
 }
 
 export const onSaveHandler = async (path: string, text: string) => {
@@ -38,5 +39,5 @@ export const onSaveHandler = async (path: string, text: string) => {
     .then(() => {
       toast.success('Upload success')
     })
-    .catch(({ message }) => toast.error(message))
+    .catch(catchCallback)
 }

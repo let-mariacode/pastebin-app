@@ -2,9 +2,9 @@ import React from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LoginPage } from 'pages/Login/LoginPage'
 import { SignUpPage } from 'pages/SignUp/SignUpPage'
-import { MAIN, REGISTRATION } from 'constants/routs'
+import { MAIN, REGISTRATION } from 'constants/routes'
 
-export const PublicRouts = () => (
+export const PublicRoutes = () => (
   <Routes>
     <Route path={MAIN} element={<LoginPage />} />
     <Route path={REGISTRATION} element={<SignUpPage />} />

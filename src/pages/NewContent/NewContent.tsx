@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from 'react'
+import React, { useId, useMemo, useState } from 'react'
 import classNames from 'classnames/bind'
 import { Button, Form, Select, Space } from 'antd'
 import Editor from 'react-simple-code-editor'
@@ -6,6 +6,7 @@ import { highlight, languages } from 'prismjs'
 import { getAuth } from 'firebase/auth'
 import { ref, set } from 'firebase/database'
 import { toast } from 'react-toastify'
+import { catchCallback } from 'utils/callback'
 import { onRemoveHandler, onTextCopyHandler, onUrlCopyHandler } from 'utils/handlers'
 import { db } from '../../firebase'
 import 'prismjs/components/prism-clike'
@@ -17,18 +18,22 @@ import styles from './NewContent.module.scss'
 const cx = classNames.bind(styles)
 
 export const NewContent = ({
-  setCurrentPath,
+  onCurrentPathChange,
   selectedTypeLanguage,
-  setsSelectedTypeLanguage,
+  onSelectedTypeLanguageChange,
 }: NewContentProps) => {
   const id = useId()
   const [text, setText] = useState('')
   const [isUploaded, setIsUploaded] = useState(false)
   const [localPath, setLocalPath] = useState('')
-  const [optionsList, setOptionsList] = useState<{ [key: string]: string }[]>([])
+
+  const memoizedOptionsList = useMemo(
+    () => Object.keys(languages).map((language) => ({ value: language, label: language })),
+    [],
+  )
 
   const onLanguageChangeHandler = (value: string) => {
-    setsSelectedTypeLanguage(value)
+    onSelectedTypeLanguageChange(value)
   }
 
   const onRemoveNewContentHandler = async (path: string) => {
@@ -54,25 +59,20 @@ export const NewContent = ({
             setLocalPath(path)
             setIsUploaded(true)
           })
-          .catch(({ message }) => toast.error(message))
+          .catch(catchCallback)
       : toast.error('Please enter your text!')
   }
 
   const newContentUrlCopyHandler = async (path: string) => {
     onUrlCopyHandler(path)
-    setCurrentPath(path)
+    onCurrentPathChange(path)
   }
-
-  useEffect(() => {
-    const options = Object.keys(languages).map((item) => ({ value: item, label: item }))
-    setOptionsList(options)
-  }, [])
 
   return (
     <div>
       <Select
         defaultValue={selectedTypeLanguage}
-        options={optionsList}
+        options={memoizedOptionsList}
         onChange={onLanguageChangeHandler}
         className={cx('select')}
       />

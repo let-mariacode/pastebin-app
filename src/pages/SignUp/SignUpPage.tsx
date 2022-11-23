@@ -3,7 +3,7 @@ import classNames from 'classnames/bind'
 import styles from './SignUp.module.scss'
 import { SignUp } from 'components/SignUp/SignUp'
 import { Link } from 'react-router-dom'
-import { MAIN } from 'constants/routs'
+import { MAIN } from 'constants/routes'
 
 const cx = classNames.bind(styles)
 
