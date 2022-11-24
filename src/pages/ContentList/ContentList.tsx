@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
+import { QrCode } from 'components/QRCode/QRCode'
 import { Button, Space, Table } from 'antd'
 import { useNavigate } from 'react-router-dom'
 import { onValue, ref } from 'firebase/database'
@@ -20,7 +21,7 @@ export const ContentList = () => {
   const [textDataList, setTextDataList] = useState<TextDataFromStorage[]>([])
 
   useEffect(() => {
-    const reference = ref(db, `text/${currentUser?.uid}`)
+    const reference = ref(db, currentUser?.uid)
     onValue(reference, (snapshot) => {
       const dataFromFirebase = snapshot.val()
       const arrayOfDataFromFirebase = dataFromFirebase && Object.values(dataFromFirebase)
@@ -56,7 +57,8 @@ export const ContentList = () => {
             render={(_: unknown, { id, url }: TextDataFromStorage) => (
               <Space key={id} size='middle'>
                 <Button onClick={() => onUrlCopyHandler(url)}>Copy URL</Button>
-                <Button onClick={() => navigate(`content/${url}`)}>Edit</Button>
+                <Button onClick={() => navigate(`/${url}`)}>Edit</Button>
+                <QrCode path={url} />
                 <Button onClick={() => onRemoveHandler(url)} danger>
                   <DeleteOutlined />
                 </Button>

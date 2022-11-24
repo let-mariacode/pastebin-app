@@ -1,5 +1,6 @@
 import React, { useId, useMemo, useState } from 'react'
 import classNames from 'classnames/bind'
+import { QrCode } from 'components/QRCode/QRCode'
 import { Button, Form, Select, Space } from 'antd'
 import Editor from 'react-simple-code-editor'
 import { highlight, languages } from 'prismjs'
@@ -26,6 +27,7 @@ export const NewContent = ({
   const [text, setText] = useState('')
   const [isUploaded, setIsUploaded] = useState(false)
   const [localPath, setLocalPath] = useState('')
+  const qrCodePath = window.location + localPath
 
   const memoizedOptionsList = useMemo(
     () => Object.keys(languages).map((language) => ({ value: language, label: language })),
@@ -44,7 +46,7 @@ export const NewContent = ({
 
   const onSaveHandler = async () => {
     const auth = getAuth()
-    const path = `text/${auth.currentUser?.uid}/${new Date().getTime()}`
+    const path = `${auth.currentUser?.uid}/${new Date().getTime()}`
     const reference = ref(db, path)
     text.length
       ? await set(reference, {
@@ -91,6 +93,7 @@ export const NewContent = ({
               >
                 Copy URL
               </Button>
+              <QrCode path={qrCodePath} btnSize='large' btnType='primary' />
               <Button
                 onClick={() => onRemoveNewContentHandler(localPath)}
                 type='primary'

@@ -13,7 +13,7 @@ export const onRemoveHandler = (path: string) => {
 }
 
 export const onUrlCopyHandler = (path: string) => {
-  const localPath = `${window.location}content/${path}`
+  const localPath = `${window.location}${path}`
   navigator.clipboard
     .writeText(localPath)
     .then(() => {

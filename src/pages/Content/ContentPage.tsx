@@ -20,9 +20,9 @@ const cx = classNames.bind(styles)
 export const ContentPage = ({ path }: ContentPageProps) => {
   const navigate = useNavigate()
   const { currentUser } = getAuth()
-  const { type, userId, id } = useParams()
+  const { userId, id } = useParams()
   const isCreator = currentUser?.uid === userId
-  const pathFromParams = `${type}/${userId}/${id}`
+  const pathFromParams = `${userId}/${id}`
   const [textData, setTextData] = useState<TextData>({
     text: '',
     selectedTypeLanguage: DEFAULT_LANGUAGE_TYPE,
